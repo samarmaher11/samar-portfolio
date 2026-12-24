@@ -341,7 +341,7 @@
         <h2>UI/UX Design</h2>
         <p>App and web interfaces, from first flow to high-fidelity screens.</p>
       </div>
-      <div class="count">2 projects</div>
+      <div class="count">1 project</div>
     </div>
     <div class="projects" id="grid-uiux"></div>
   </section>
@@ -385,7 +385,7 @@
         ]}
       ],
       talabat: [
-        { tag:'Campaigns', title:'talabat — Campaigns, Content & Merch', desc:'12 projects for talabat: employee campaigns, stickers, events, gift cards, social posts, merchandise, packaging, banners and an editorial book.', cover:'assets/talabat_campaigns.webp', coverAlt:'talabat 2025 employee campaign designs', wide:true, images:[
+        { tag:'Campaigns', title:'talabat — Campaigns, Content & Merch', desc:'12 projects for talabat: employee campaigns, stickers, events, gift cards, social posts, merchandise, packaging, banners and an editorial book.', cover:'assets/talabat_roastery.webp', coverAlt:'talabat × Everyday Roastery — Combo Savers', wide:true, images:[
           {src:'assets/talabat_campaigns.webp', alt:'talabat 2025 employee campaign designs', title:'talabat — 2025 Employee Campaigns', desc:'Two internal reward campaigns for the Everyday Roastery account: "Free Coffee" prize for SSC heroes and "Free Meal" prize with a buffalo burger.', tag:'Campaign Design'},
           {src:'assets/talabat_stickers.webp', alt:'talabat Own It campaign sticker designs', title:'talabat — "Own It" Sticker Collection', desc:'Five sticker designs for the internal "Own It" culture campaign: round badges with motivating lines, hand-drawn icons and a consistent two-tone orange frame.', tag:'Stickers & Badges'},
           {src:'assets/talabat_townhall.webp', alt:'talabat SSC Town Hall Heroes poster and cookie stickers', title:'talabat — SSC Town Hall Heroes', desc:'An event identity for the talabat SSC Town Hall: a bold "Heroes" key visual with illustrated characters, plus round cookie stickers.', tag:'Event Identity'},
@@ -412,10 +412,8 @@
         ]}
       ],
       uiux: [
-        { tag:'UI/UX', title:'Orange Route — Bus Booking App', desc:'An end-to-end mobile app prototype for bus travel: route search, trip selection, seat booking and payment.', cover:'assets/uiux_orange_route.webp', coverAlt:'Orange Route bus booking mobile app prototype', images:[
-          {src:'assets/uiux_orange_route.webp', alt:'Orange Route bus booking mobile app prototype', title:'Orange Route — Bus Booking App', desc:'An end-to-end mobile app prototype for bus travel, with route search, trip selection, seat booking and payment.', tag:'UI/UX'}
-        ]},
-        { tag:'Web Design', title:'Voyage — Travel Website', desc:'A travel website design with hero search for flights and hotels, top destinations, booking, car rental and payment screens.', cover:'assets/uiux_voyage.webp', coverAlt:'Voyage travel website UI design', images:[
+        { tag:'UI/UX', title:'UI/UX Design — Orange Route & Voyage', desc:'App and web interfaces: an end-to-end bus booking mobile app (Orange Route) and a travel website (Voyage) with search, booking, car rental and payment screens.', cover:'assets/uiux_orange_route.webp', coverAlt:'Orange Route bus booking mobile app prototype', images:[
+          {src:'assets/uiux_orange_route.webp', alt:'Orange Route bus booking mobile app prototype', title:'Orange Route — Bus Booking App', desc:'An end-to-end mobile app prototype for bus travel, with route search, trip selection, seat booking and payment.', tag:'UI/UX'},
           {src:'assets/uiux_voyage.webp', alt:'Voyage travel website UI design', title:'Voyage — Travel Website', desc:'A travel website design with a hero search for flights and hotels, top destinations, booking, car rental and payment screens.', tag:'Web Design'}
         ]}
       ]
@@ -475,7 +473,9 @@
     function open(proj) {
       lastFocus = document.activeElement;
       gallery = proj.images;
-      show(0);
+      var start = 0;
+      for (var ci = 0; ci < gallery.length; ci++) { if (gallery[ci].src === proj.cover) { start = ci; break; } }
+      show(start);
       box.classList.add('open');
       box.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
